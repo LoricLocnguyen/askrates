@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import type { AskratesView } from "@/components/ui/navigation-menu-05";
+import type { AskratesView } from "@/components/ui/liquid-glass-navbar";
 
 const vertexShader = `
   void main() {

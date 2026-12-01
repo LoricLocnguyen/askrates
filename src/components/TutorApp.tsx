@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowUp, Copy, Download, Trash2 } from "lucide-react";
 import { TSS_LOGO } from "@/lib/assets";
-import NavigationMenuWithActiveItem, {
+import LiquidGlassNavbar, {
   type AskratesView,
-} from "@/components/ui/navigation-menu-05";
+} from "@/components/ui/liquid-glass-navbar";
 import ShaderBackground from "@/components/ShaderBackground";
 import {
   AXES,
@@ -283,7 +283,7 @@ export default function TutorApp() {
             <span>Askrates</span>
           </button>
           <div className="hidden md:block">
-            <NavigationMenuWithActiveItem current={view} onNavigate={setView} />
+            <LiquidGlassNavbar current={view} onNavigate={setView} />
           </div>
           <button
             type="button"
@@ -294,7 +294,7 @@ export default function TutorApp() {
           </button>
         </header>
         <div className="flex justify-center pb-2 md:hidden">
-          <NavigationMenuWithActiveItem current={view} onNavigate={setView} />
+          <LiquidGlassNavbar current={view} onNavigate={setView} />
         </div>
 
         <main className="flex flex-1 flex-col items-center justify-center py-6">
