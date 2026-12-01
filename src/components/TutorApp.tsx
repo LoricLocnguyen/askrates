@@ -24,7 +24,7 @@ import {
   type SavedSession,
 } from "@/lib/engine";
 
-type Phase = "intro" | "compose" | "session" | "result" | "history";
+type Phase = "intro" | "session" | "result" | "history";
 
 interface Msg {
   who: "agent" | "user";
@@ -268,7 +268,7 @@ export default function TutorApp() {
 
   function goCompose() {
     setView("home");
-    setPhase("compose");
+    setPhase("intro");
     setTimeout(() => ideaRef.current?.focus(), 60);
   }
 
@@ -297,7 +297,7 @@ export default function TutorApp() {
             onClick={goCompose}
             className="rounded-xl bg-gradient-to-b from-neutral-700 to-neutral-900 px-5 py-2.5 text-sm font-medium shadow-lg ring-1 ring-white/10 transition hover:brightness-125"
           >
-            Bắt đầu phiên
+            Bắt đầu phiên →
           </button>
         </header>
         <div className="flex justify-center pb-2 md:hidden">
@@ -307,66 +307,30 @@ export default function TutorApp() {
         <main className="flex flex-1 flex-col items-center justify-center py-6">
           {view === "home" && phase === "intro" && (
             <>
-              <h1 className="text-center font-pixel text-[42px] leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-                Pitch your idea.
+              <h1 className="text-center font-sans text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+                Ném ý tưởng vào lửa.
                 <br />
-                Survive the questions.
+                Sống sót qua những câu hỏi khó.
               </h1>
               <p className="mt-6 max-w-2xl text-center text-[15px] leading-relaxed text-neutral-300">
                 Agent truy vấn ý tưởng khởi nghiệp kiểu Socrates — hỏi 8–12 lượt, mỗi lượt một câu,
                 không bịa số liệu. Cuối phiên bạn nhận thẻ kết quả 4 trục, tóm từ chính câu trả lời của bạn.
               </p>
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={goCompose}
-                  className="rounded-full bg-[#a5dcff] px-8 py-3.5 text-[15px] font-semibold text-slate-900 shadow-[0_10px_36px_rgba(165,220,255,0.35)] transition hover:brightness-110 active:scale-95"
-                >
-                  Get Started
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setView("how")}
-                  className="rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-[15px] font-medium text-white backdrop-blur transition hover:bg-white/10 active:scale-95"
-                >
-                  Cách hoạt động
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPhase("history")}
-                className="mt-6 text-sm text-neutral-400 underline underline-offset-4 transition hover:text-white"
-              >
-                Xem các phiên đã lưu trên máy này →
-              </button>
-              <LandingDiagrams />
-            </>
-          )}
-
-          {view === "home" && phase === "compose" && (
-            <>
-              <button
-                type="button"
-                onClick={() => setPhase("intro")}
-                className="mb-6 inline-flex w-full max-w-[708px] items-center gap-2 text-sm text-neutral-400 transition hover:text-white"
-              >
-                <ArrowLeft className="h-4 w-4" /> Quay lại
-              </button>
-              <h2 className="text-center font-pixel text-3xl leading-tight tracking-tight sm:text-4xl">
-                Ý tưởng của bạn là gì?
-              </h2>
-              <p className="mt-4 max-w-xl text-center text-sm leading-relaxed text-neutral-400">
-                Viết vài dòng mô tả ý tưởng — Askrates sẽ truy vấn bạn 8–12 lượt để soi rõ vấn đề,
-                bằng chứng, kinh tế đơn vị và lợi thế.
-              </p>
               <form
-                className="glass mt-10 w-full max-w-[708px] rounded-[26px] p-5"
+                className="glass mt-10 w-full max-w-[708px] rounded-[26px] p-5 text-left"
                 onSubmit={(e) => {
                   e.preventDefault();
                   startSession();
                 }}
               >
+                <label htmlFor="idea-input" className="block text-[15px] font-semibold text-white">
+                  Ý tưởng của bạn là gì?
+                </label>
+                <p className="mt-1 text-[13px] text-neutral-400">
+                  Viết 2–4 câu: làm gì, cho ai và giải quyết vấn đề nào?
+                </p>
                 <textarea
+                  id="idea-input"
                   ref={ideaRef}
                   value={idea}
                   onChange={(e) => setIdea(e.target.value)}
@@ -377,8 +341,8 @@ export default function TutorApp() {
                     }
                   }}
                   rows={3}
-                  placeholder="Mô tả ý tưởng khởi nghiệp của bạn: làm gì, cho ai, giải quyết chuyện gì…"
-                  className="w-full resize-none bg-transparent text-[15px] leading-relaxed text-white outline-none placeholder:text-neutral-500"
+                  placeholder="Ví dụ: app đặt lịch cắt tóc gần trường, cho sinh viên, đỡ phải chờ 30–45 phút…"
+                  className="mt-3 w-full resize-none bg-transparent text-[15px] leading-relaxed text-white outline-none placeholder:text-[#aeb8c4]"
                 />
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   {EXAMPLES.map((ex) => (
@@ -389,7 +353,7 @@ export default function TutorApp() {
                         setIdea(ex.idea);
                         ideaRef.current?.focus();
                       }}
-                      className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-neutral-300 transition hover:bg-white/10 hover:text-white"
+                      className="min-h-[44px] rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-neutral-300 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a5dcff]/70"
                     >
                       {ex.chip}
                     </button>
@@ -397,22 +361,32 @@ export default function TutorApp() {
                   <span className="ml-auto hidden text-xs text-neutral-400 sm:block">8–12 lượt · mỗi lượt 1 câu</span>
                   <button
                     type="submit"
-                    aria-label="Bắt đầu phiên truy vấn"
-                    className="grid h-10 w-10 place-items-center rounded-full bg-[#a5dcff] text-slate-900 shadow-lg transition hover:brightness-110 active:scale-95"
+                    className="min-h-[44px] rounded-full bg-[#a5dcff] px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-lg transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 active:scale-95"
                   >
-                    <ArrowUp className="h-5 w-5" />
+                    Bắt đầu phiên →
                   </button>
                 </div>
               </form>
-              <button
-                type="button"
-                onClick={() => setPhase("history")}
-                className="mt-5 text-sm text-neutral-400 underline underline-offset-4 transition hover:text-white"
-              >
-                Xem các phiên đã lưu trên máy này →
-              </button>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+                <button
+                  type="button"
+                  onClick={() => setView("how")}
+                  className="text-sm font-medium text-neutral-200 underline-offset-4 transition hover:text-white hover:underline"
+                >
+                  Cách hoạt động
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhase("history")}
+                  className="text-sm text-neutral-400 underline underline-offset-4 transition hover:text-white"
+                >
+                  Xem các phiên đã lưu trên máy này →
+                </button>
+              </div>
+              <LandingDiagrams />
             </>
           )}
+
 
           {view === "home" && phase === "session" && session && (
             <section className="glass flex h-[68vh] w-full max-w-[880px] flex-col rounded-3xl p-5">
@@ -610,10 +584,10 @@ export default function TutorApp() {
           {view === "how" && (
             <div className="w-full max-w-5xl">
               <div className="mb-8 text-center">
-                <h1 className="font-pixel text-4xl leading-tight sm:text-5xl">
-                  Ask hard questions
+                <h1 className="font-sans text-4xl font-bold leading-tight tracking-[-0.02em] sm:text-5xl">
+                  Hỏi những câu khó
                   <br />
-                  Get clear answers
+                  Nhận câu trả lời rõ ràng
                 </h1>
                 <p className="mt-3 text-neutral-300">
                   Ba bước, một phiên — và bốn luật giữ cho phiên hỏi không biến thành buổi khen nhau.
@@ -633,10 +607,10 @@ export default function TutorApp() {
           {view === "rubric" && (
             <div className="w-full max-w-4xl">
               <div className="mb-8 text-center">
-                <h1 className="font-pixel text-4xl leading-tight sm:text-5xl">
-                  Four axes
+                <h1 className="font-sans text-4xl font-bold leading-tight tracking-[-0.02em] sm:text-5xl">
+                  Bốn trục
                   <br />
-                  One honest card
+                  Một thẻ trung thực
                 </h1>
                 <p className="mt-3 text-neutral-300">
                   Cuối phiên, ý tưởng của bạn được soi qua đúng 4 trục này — mỗi trục chấm theo bằng chứng bạn đã đưa ra.

@@ -27,7 +27,7 @@ function CornerCard({
       <span className={cn(corner, "right-0 top-0 border-r border-t")} />
       <span className={cn(corner, "bottom-0 left-0 border-b border-l")} />
       <span className={cn(corner, "bottom-0 right-0 border-b border-r")} />
-      <div className="mb-5 flex min-h-[150px] flex-1 items-center justify-center">
+      <div className="mb-4 flex min-h-[112px] flex-1 items-center justify-center">
         {children}
       </div>
       <h3 className="text-[15px] font-semibold text-white">{title}</h3>
@@ -57,7 +57,7 @@ function FlowDiagram() {
       </circle>
       {nodes.map((n, i) => (
         <g key={n.label}>
-          <circle cx={n.x} cy={52} r={15} fill="#17171c" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2">
+          <circle cx={n.x} cy={52} r={17} fill="#17171c" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2">
             <animate attributeName="stroke" values="rgba(255,255,255,0.35);#a5dcff;rgba(255,255,255,0.35)" dur="4.5s" begin={`${i * 1.12}s`} repeatCount="indefinite" />
           </circle>
           <text x={n.x} y={57} textAnchor="middle" fontSize="12" fill="#fff" fontWeight="700">
@@ -204,15 +204,15 @@ function ChartDiagram() {
 
 export default function LandingDiagrams() {
   return (
-    <div className="mt-24 w-full pb-10">
-      <div className="mb-10 text-center">
+    <div className="mt-16 w-full pb-6">
+      <div className="mb-8 text-center">
         <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-300">
           Sơ đồ vận hành
         </span>
-        <h2 className="mt-5 font-pixel text-3xl leading-tight tracking-tight sm:text-5xl">
-          One idea in.
+        <h2 className="mt-5 font-sans text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-5xl">
+          Một ý tưởng vào.
           <br />
-          One honest card out.
+          Một thẻ kết quả trung thực đi ra.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-neutral-400">
           Askrates không giảng bài và không bịa số — nó hỏi, đào sâu, rồi tóm phiên của bạn thành
