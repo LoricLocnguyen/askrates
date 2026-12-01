@@ -295,7 +295,7 @@ export default function TutorApp() {
           <button
             type="button"
             onClick={goCompose}
-            className="rounded-xl bg-gradient-to-b from-neutral-700 to-neutral-900 px-5 py-2.5 text-sm font-medium shadow-lg ring-1 ring-white/10 transition hover:brightness-125"
+            className="inline-flex min-h-[44px] items-center rounded-xl bg-gradient-to-b from-neutral-700 to-neutral-900 px-[18px] py-2.5 text-sm font-medium shadow-lg ring-1 ring-white/10 transition hover:brightness-125"
           >
             Bắt đầu phiên →
           </button>
@@ -307,7 +307,7 @@ export default function TutorApp() {
         <main className="flex flex-1 flex-col items-center justify-center py-6">
           {view === "home" && phase === "intro" && (
             <>
-              <h1 className="text-center font-sans text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+              <h1 className="mx-auto w-full max-w-[900px] text-center font-sans text-[clamp(42px,5.5vw,68px)] font-bold leading-[1.05] tracking-[-0.03em]">
                 Ném ý tưởng vào lửa.
                 <br />
                 Sống sót qua những câu hỏi khó.
@@ -367,7 +367,7 @@ export default function TutorApp() {
                   </button>
                 </div>
               </form>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+              <div className="mt-6 flex flex-col items-center">
                 <button
                   type="button"
                   onClick={() => setView("how")}
@@ -378,7 +378,7 @@ export default function TutorApp() {
                 <button
                   type="button"
                   onClick={() => setPhase("history")}
-                  className="text-sm text-neutral-400 underline underline-offset-4 transition hover:text-white"
+                  className="mt-3 text-[13px] text-neutral-500 underline underline-offset-4 transition hover:text-neutral-300"
                 >
                   Xem các phiên đã lưu trên máy này →
                 </button>

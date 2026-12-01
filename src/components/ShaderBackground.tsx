@@ -212,7 +212,7 @@ export default function ShaderBackground({ view }: { view: AskratesView }) {
       ref={containerRef}
       aria-hidden="true"
       className="fixed inset-0 z-0 [&>canvas]:block [&>canvas]:h-full [&>canvas]:w-full"
-      style={{ opacity: 0.5, filter: "blur(1px) brightness(0.55) saturate(0.85)" }}
+      style={{ opacity: 0.38, filter: "blur(1px) brightness(0.42) saturate(0.8)" }}
     />
   );
 }

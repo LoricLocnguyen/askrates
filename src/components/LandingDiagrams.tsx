@@ -39,13 +39,13 @@ function CornerCard({
 /* ---- Card 1: session flow with a pulse travelling along the path ---- */
 function FlowDiagram() {
   const nodes = [
-    { x: 40, label: "Ý tưởng" },
-    { x: 150, label: "Truy vấn" },
-    { x: 260, label: "Đào sâu" },
-    { x: 370, label: "Thẻ kết quả" },
+    { x: 40, label: "Ý tưởng", desc: "Vấn đề & đối tượng" },
+    { x: 150, label: "Truy vấn", desc: "Từng câu trọng tâm" },
+    { x: 260, label: "Đào sâu", desc: "Làm rõ chỗ mơ hồ" },
+    { x: 370, label: "Thẻ kết quả", desc: "4 trục có căn cứ" },
   ];
   return (
-    <svg viewBox="0 0 410 120" className="w-full max-w-[520px]" role="img" aria-label="Sơ đồ luồng một phiên truy vấn">
+    <svg viewBox="0 0 410 128" className="w-full max-w-[520px]" role="img" aria-label="Sơ đồ luồng một phiên truy vấn">
       <path id="flow-path" d="M40 52 H370" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="1.5" strokeDasharray="4 5" />
       <circle r="4" fill="#a5dcff">
         <animateMotion dur="4.5s" repeatCount="indefinite" path="M40 52 H370" />
@@ -63,8 +63,11 @@ function FlowDiagram() {
           <text x={n.x} y={57} textAnchor="middle" fontSize="12" fill="#fff" fontWeight="700">
             {i + 1}
           </text>
-          <text x={n.x} y={92} textAnchor="middle" fontSize="11.5" fill="#d4d4d8">
-            {n.label}
+          <text x={n.x} y={90} textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#e4e4e7">
+            {String(i + 1).padStart(2, "0")} {n.label}
+          </text>
+          <text x={n.x} y={106} textAnchor="middle" fontSize="9.5" fill="#8b8b93">
+            {n.desc}
           </text>
         </g>
       ))}
@@ -77,10 +80,10 @@ function FlowDiagram() {
 
 /* ---- Card 2: the 4-axis result card as animated bars ---- */
 const AXIS_BARS = [
-  { name: "Vấn đề", pct: 78 },
-  { name: "Bằng chứng", pct: 92 },
-  { name: "Kinh tế đơn vị", pct: 64 },
-  { name: "Lợi thế", pct: 83 },
+  { name: "Vấn đề", pct: 80, score: "2.4/3" },
+  { name: "Bằng chứng", pct: 93, score: "2.8/3" },
+  { name: "Kinh tế đơn vị", pct: 63, score: "1.9/3" },
+  { name: "Lợi thế", pct: 83, score: "2.5/3" },
 ];
 
 function AxesDiagram() {
@@ -90,7 +93,7 @@ function AxesDiagram() {
         <div key={a.name}>
           <div className="mb-1 flex items-baseline justify-between text-[12px]">
             <span className="text-neutral-300">{a.name}</span>
-            <span className="font-medium text-[#a5dcff]">{(a.pct / 33).toFixed(1)}/3</span>
+            <span className="font-medium text-[#a5dcff]">{a.score}</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-white/10">
             <div
