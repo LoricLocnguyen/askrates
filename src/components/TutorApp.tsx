@@ -23,7 +23,7 @@ import {
   type SavedSession,
 } from "@/lib/engine";
 
-type Phase = "intro" | "session" | "result" | "history";
+type Phase = "intro" | "compose" | "session" | "result" | "history";
 
 interface Msg {
   who: "agent" | "user";
@@ -262,7 +262,13 @@ export default function TutorApp() {
 
   function goHome() {
     setView("home");
-    if (phase === "intro") setTimeout(() => ideaRef.current?.focus(), 60);
+    setPhase("intro");
+  }
+
+  function goCompose() {
+    setView("home");
+    setPhase("compose");
+    setTimeout(() => ideaRef.current?.focus(), 60);
   }
 
   const scoreCls = (cls: string) =>
@@ -287,7 +293,7 @@ export default function TutorApp() {
           </div>
           <button
             type="button"
-            onClick={goHome}
+            onClick={goCompose}
             className="rounded-xl bg-gradient-to-b from-neutral-700 to-neutral-900 px-5 py-2.5 text-sm font-medium shadow-lg ring-1 ring-white/10 transition hover:brightness-125"
           >
             Bắt đầu phiên
@@ -308,6 +314,48 @@ export default function TutorApp() {
               <p className="mt-6 max-w-2xl text-center text-[15px] leading-relaxed text-neutral-300">
                 Agent truy vấn ý tưởng khởi nghiệp kiểu Socrates — hỏi 8–12 lượt, mỗi lượt một câu,
                 không bịa số liệu. Cuối phiên bạn nhận thẻ kết quả 4 trục, tóm từ chính câu trả lời của bạn.
+              </p>
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={goCompose}
+                  className="rounded-full bg-[#a5dcff] px-8 py-3.5 text-[15px] font-semibold text-slate-900 shadow-[0_10px_36px_rgba(165,220,255,0.35)] transition hover:brightness-110 active:scale-95"
+                >
+                  Get Started
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setView("how")}
+                  className="rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-[15px] font-medium text-white backdrop-blur transition hover:bg-white/10 active:scale-95"
+                >
+                  Cách hoạt động
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPhase("history")}
+                className="mt-6 text-sm text-neutral-400 underline underline-offset-4 transition hover:text-white"
+              >
+                Xem các phiên đã lưu trên máy này →
+              </button>
+            </>
+          )}
+
+          {view === "home" && phase === "compose" && (
+            <>
+              <button
+                type="button"
+                onClick={() => setPhase("intro")}
+                className="mb-6 inline-flex w-full max-w-[708px] items-center gap-2 text-sm text-neutral-400 transition hover:text-white"
+              >
+                <ArrowLeft className="h-4 w-4" /> Quay lại
+              </button>
+              <h2 className="text-center font-pixel text-3xl leading-tight tracking-tight sm:text-4xl">
+                Ý tưởng của bạn là gì?
+              </h2>
+              <p className="mt-4 max-w-xl text-center text-sm leading-relaxed text-neutral-400">
+                Viết vài dòng mô tả ý tưởng — Askrates sẽ truy vấn bạn 8–12 lượt để soi rõ vấn đề,
+                bằng chứng, kinh tế đơn vị và lợi thế.
               </p>
               <form
                 className="glass mt-10 w-full max-w-[708px] rounded-[26px] p-5"
