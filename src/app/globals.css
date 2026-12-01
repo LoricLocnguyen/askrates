@@ -1,17 +1,5 @@
-@font-face {
-  font-family: Pixelify;
-  src: url(/media/pixelify-sans.ttf) format("truetype");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: block;
-}
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: block;
-  src: url(/media/inter.woff2) format("woff2");
-}
+/* @font-face for Pixelify + Inter is injected by src/app/layout.tsx
+   from the embedded data URIs in src/lib/assets.ts. */
 
 @tailwind base;
 @tailwind components;

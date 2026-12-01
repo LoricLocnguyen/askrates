@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { ArrowLeft, ArrowUp, Copy, Download, Trash2 } from "lucide-react";
+import { TSS_LOGO } from "@/lib/assets";
 import NavigationMenuWithActiveItem, {
   type AskratesView,
 } from "@/components/ui/navigation-menu-05";
@@ -622,7 +622,7 @@ export default function TutorApp() {
         {view === "home" && (
           <footer className="flex flex-col items-center gap-4 pb-8 pt-2">
             <p className="text-sm font-medium tracking-wide text-white/90">Build by TSS TEAM</p>
-            <Image src="/media/tss-logo.webp" alt="TSS - FU Startup Club" width={180} height={102} className="h-[62px] w-auto" />
+            <img src={TSS_LOGO} alt="TSS - FU Startup Club" width={180} height={102} className="h-[62px] w-auto" />
           </footer>
         )}
       </div>

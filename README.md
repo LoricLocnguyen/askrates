@@ -11,6 +11,7 @@ hỏi 8–12 lượt, mỗi lượt một câu, không bịa số liệu, cuối
 - Three.js — nền shader WebGL 3 view (Trang chủ / Cách hoạt động / Rubric)
 - Engine truy vấn Socrates ở `src/lib/engine.ts` (bản mẫu — luật hỏi chính thức: Trân & Kim Anh)
 - Phiên làm việc lưu bằng localStorage trên trình duyệt người dùng
+- Font (Inter, Pixelify Sans) và logo TSS được nhúng dạng data URI trong `src/lib/assets.ts` — repo tự chứa, không cần file media rời
 
 ## Chạy local
 

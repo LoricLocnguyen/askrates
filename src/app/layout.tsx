@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { INTER_WOFF2, PIXELIFY_TTF } from "@/lib/assets";
+
+const FONT_CSS = `
+@font-face { font-family: Pixelify; src: url(${PIXELIFY_TTF}) format("truetype"); font-weight: 400 700; font-style: normal; font-display: block; }
+@font-face { font-family: Inter; src: url(${INTER_WOFF2}) format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+`;
 
 export const metadata: Metadata = {
   title: "Askrates — Pitch your idea. Survive the questions.",
@@ -15,6 +21,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="vi">
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: FONT_CSS }} />
+      </head>
       <body>{children}</body>
     </html>
   );
