@@ -57,3 +57,33 @@
     border-radius: 99px;
   }
 }
+
+/* Landing diagram animations (LandingDiagrams.tsx) */
+@keyframes landing-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.landing-bar {
+  transform-origin: left;
+  animation: landing-grow 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes landing-draw-kf {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+.landing-draw {
+  stroke-dasharray: 100;
+  animation: landing-draw-kf 3.2s ease forwards;
+}
+@keyframes landing-fade-kf {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.landing-fade {
+  animation: landing-fade-kf 0.6s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-bar, .landing-draw, .landing-fade {
+    animation: none;
+  }
+}

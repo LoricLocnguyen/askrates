@@ -7,6 +7,7 @@ import LiquidGlassNavbar, {
   type AskratesView,
 } from "@/components/ui/liquid-glass-navbar";
 import ShaderBackground from "@/components/ShaderBackground";
+import LandingDiagrams from "@/components/LandingDiagrams";
 import {
   AXES,
   analyze,
@@ -338,6 +339,7 @@ export default function TutorApp() {
               >
                 Xem các phiên đã lưu trên máy này →
               </button>
+              <LandingDiagrams />
             </>
           )}
 
